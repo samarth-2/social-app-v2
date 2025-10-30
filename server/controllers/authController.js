@@ -3,7 +3,7 @@ const config = require("../config");
 
 const COOKIE_OPTIONS = {
     httpOnly: true,
-    secure: config.env === "prod",
+    secure: true,
     sameSite: "none",
     maxAge: 7 * 24 * 60 * 60 * 1000,
 };
@@ -32,7 +32,7 @@ const authController = {
         try {
             const { email, password } = req.body;
             const { user, accessToken, refreshToken } =
-                await authService.loginUser({ email, password });
+                await authService.loginUser({ identifier:email, password });
 
             res
                 .cookie("accessToken", accessToken, { ...COOKIE_OPTIONS, maxAge: 15 * 60 * 1000 })

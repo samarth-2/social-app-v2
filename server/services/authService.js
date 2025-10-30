@@ -3,6 +3,7 @@ const {verifyAccessToken,generateAccessToken,generateRefreshToken,verifyRefreshT
 const {User} = require("../models/User");
 const {Token} = require("../models/Token");
 const {Role }= require("../models/Role");
+const { logger } = require("../utils/logger");
 
 const authService = {
   async registerUser({ name, username, email, password }) {
@@ -53,8 +54,8 @@ const authService = {
     const isMatch =await bcrypt.compare(password, user.password);
     if (!isMatch) throw new Error("Invalid credentials");
 
-    const accessToken = jwtUtils.generateAccessToken(user);
-    const refreshToken = jwtUtils.generateRefreshToken(user);
+    const accessToken = generateAccessToken(user);
+    const refreshToken =generateRefreshToken(user);
 
     await Token.findOneAndUpdate(
       { user: user._id },
@@ -68,6 +69,7 @@ const authService = {
       role: user.role.name,
     };
     return { user:filtered_user, accessToken, refreshToken };
+    
   },
 
 
